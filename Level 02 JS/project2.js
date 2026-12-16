@@ -50,15 +50,15 @@ const isValidItem = (item) =>
 
 const cleanCart = (cart) => cart.filter(isValidItem);
 
-const addLineTotals = (items, taxRate = 0.05) => {
+const addTaxesToItems = (items, taxRate = 0.05) => {
   if (!Number.isFinite(taxRate) || taxRate <= 0) {
     taxRate = 0.05;
   }
   return items.map((item) => {
-    const totalExTax = item.price * item.quantity;
-    const totalInTax = (totalExTax * (1 + taxRate) * 100) / 100;
+    const totalExcludingTax = item.price * item.quantity;
+    const totalIncludingTax = (totalExcludingTax * (1 + taxRate) * 100) / 100;
 
-    return { ...item, totalExTax, totalInTax };
+    return { ...item, totalExcludingTax, totalIncludingTax };
   });
 };
 
@@ -76,8 +76,8 @@ const buildCheckout = async (items, coupon) => {
   // Deriving all summary values from line totals avoids separate, drifting calculations.
   const { subtotal, total } = items.reduce(
     (acc, item) => {
-      acc.subtotal += item.totalExTax;
-      acc.total += item.totalInTax;
+      acc.subtotal += item.totalExcludingTax;
+      acc.total += item.totalIncludingTax;
       return acc;
     },
     { subtotal: 0, total: 0 },
@@ -109,7 +109,7 @@ const printReceipt = (checkout) => {
   console.log("Items:");
   for (const item of checkout.items) {
     console.log(
-      `  ${item.quantity} x ${item.title} — ${formatMoney(item.totalInTax)}`,
+      `  ${item.quantity} x ${item.title} @ ${formatMoney(item.totalIncludingTax)}`,
     );
   }
   console.log(`Subtotal (before tax): ${formatMoney(checkout.subtotal)}`);
@@ -121,7 +121,7 @@ const printReceipt = (checkout) => {
 async function main() {
   try {
     const validItems = cleanCart(messyCart);
-    const cartBreakdown = addLineTotals(validItems);
+    const cartBreakdown = addTaxesToItems(validItems);
     const checkoutCart = await buildCheckout(cartBreakdown, "save10");
 
     printReceipt(checkoutCart);
