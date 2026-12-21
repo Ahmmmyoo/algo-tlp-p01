@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="index.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Zone</title>
+</head>
+
+<body>
+  <main class="center-div" id="center-div">
+    <h1 class="current-time" id="current-time">::TIME::</h1>
+    <h2 class="greet" id="greet">::GREET::</h2>
+    <div class="tasks" id="tasks">
+    </div>
+    <section class="pomodoro" aria-label="Pomodoro focus timer">
+      <h4>Pomodoro Focus Timer</h4>
+      <div class="timer-display" id="timer-display" role="timer" aria-live="off">30:00</div>
+      <div class="timer-controls">
+        <button id="timer-start" class="button" type="button">Start</button>
+        <button id="timer-pause" class="button" type="button">Pause</button>
+        <button id="timer-reset" class="button" type="button">Reset</button>
+      </div>
+    </section>
+  </main>
+  <section class="task-section">
+    <input type="text" placeholder="Enter a task" id="textInput" class="text-input" />
+    <button id="inputButton" class="button inputButton">Add Task</button>
+  </section>
+  <script src="./script.js"></script>
+</body>
+
+</html>
