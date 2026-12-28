@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>HydraFit</title>
+  <meta name="description" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+  <!--[if lt IE 7]>
+      <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="#">upgrade your browser</a> to improve your experience.</p>
+    <![endif]-->
+  <header>
+    <h1>Welcome to HydraFit</h1>
+    <p>A place where you can track your water intake, habits and calories burnt.</p>
+  </header>
+  <main>
+    <section class="water">
+      <p>hydration goal: 2500ml</p>
+      <progress id="waterProgress" max="100" value="0"></progress>
+      <div class="waterActionButtons">
+        <button id="cupButton">+ 250ml (1 cup)</button>
+        <button id="bottleButton">+ 250ml (1 bottle)</button>
+        <button id="waterResetButton">reset</button>
+      </div>
+      <p id="waterBadge" class="badge">drink more water</p>
+    </section>
+    <section class="habit">
+      <p>habit tracker</p>
+      <div class="habitTracker">
+        <div class="habitDiv">
+          <input placeholder="Enter to add a habit" id="habitInput" class="input">
+          <button id="habitAddButton">add habit</button>
+        </div>
+        <div class="habitDiv" id="habitDiv">
+          <p id="habitName">habit name</p>
+          <p id="streakCount">streak count</p>
+          <div>
+            <button id="logHabit">Log Today</button>
+            <button id="deleteHabit">Delete</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="calorie">
+      <p>active calorie tracker</p>
+      <p id="currentCal">you burned 400kcal today</p>
+      <label for="activity-select">Choose activity: </label>
+      <select required name="activity" id="activity-select">
+        <option value="">--please choose an option--</option>
+        <option value="running">running 11kcal/min</option>
+        <option value="cycling">cycling 8kcal/min</option>
+        <option value="yoga">yoga 4kcal/min</option>
+      </select>
+      <label for="duration-input">duration:</label>
+      <input id="duration-input" class="input" type="number" placeholder="duration (in minutes)">
+      <button id="addCalorie">calculate and add</button>
+      <button id="calorieResetButton">reset</button>
+    </section>
+    <section class="dataManagement">
+      <p>Your data, your choice</p>
+      <p class="dataPrivacyInfo">
+        HydraFit saves your progress in this browser so it is available when you return.
+        You can remove your locally saved hydration, habit, and calorie data at any time.
+      </p>
+      <button id="deleteLocalDataButton" type="button">Delete my local data</button>
+      <p class="dataDeleteNote">Deleting your data cannot be undone.</p>
+    </section>
+  </main>
+  <script src="script.js" async defer></script>
+</body>
+
+</html>

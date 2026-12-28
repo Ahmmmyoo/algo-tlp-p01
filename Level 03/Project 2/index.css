@@ -1,0 +1,361 @@
+:root {
+  color-scheme: light dark;
+  --page: #f3f7f6;
+  --surface: #ffffff;
+  --surface-soft: #f7faf9;
+  --text: #18312f;
+  --muted: #637875;
+  --border: #dce8e4;
+  --accent: #087f72;
+  --accent-hover: #06685e;
+  --accent-soft: #e4f5f1;
+  --success: #23824b;
+  --success-soft: #e6f5eb;
+  --danger: #b54747;
+  --shadow: 0 12px 34px rgb(29 69 62 / 8%);
+  --focus: 0 0 0 3px rgb(8 127 114 / 22%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101917;
+    --surface: #192522;
+    --surface-soft: #202f2b;
+    --text: #e6f1ed;
+    --muted: #a2b7b0;
+    --border: #344740;
+    --accent: #55cbbb;
+    --accent-hover: #79ddce;
+    --accent-soft: #203d37;
+    --success: #72d99a;
+    --success-soft: #203a2b;
+    --danger: #f08e8e;
+    --shadow: 0 14px 36px rgb(0 0 0 / 24%);
+    --focus: 0 0 0 3px rgb(85 203 187 / 24%);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 3.5rem) clamp(1rem, 5vw, 4rem);
+  background: var(--page);
+  color: var(--text);
+  font:
+    16px/1.55 Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+header,
+main {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+}
+
+header {
+  margin-bottom: 1.75rem;
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--surface), var(--accent-soft));
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+header p {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--muted);
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1rem;
+}
+
+main > section {
+  min-width: 0;
+  padding: clamp(1.15rem, 3vw, 1.65rem);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+main > section > p:first-child {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-size: 1.08rem;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  text-transform: capitalize;
+}
+
+.water {
+  min-width: 0;
+}
+
+.dataPrivacyInfo {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+}
+
+.dataDeleteNote {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+#deleteLocalDataButton {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+}
+
+#deleteLocalDataButton:hover {
+  filter: brightness(0.92);
+}
+
+#waterProgress {
+  display: block;
+  width: 100%;
+  height: 13px;
+  margin: 0.65rem 0 1.15rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  accent-color: var(--accent);
+}
+
+#waterProgress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+
+#waterProgress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+#waterProgress.is-complete {
+  accent-color: var(--success);
+}
+
+#waterProgress.is-complete::-webkit-progress-value {
+  background: var(--success);
+}
+
+.waterActionButtons,
+.habitDiv > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.badge {
+  display: inline-flex;
+  margin: 1rem 0 0;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.badge.is-complete {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.habitTracker {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.habitDiv {
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.habitDiv:first-child {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.habitDiv p {
+  margin: 0 0 0.35rem;
+}
+
+#habitName {
+  font-weight: 700;
+}
+
+#streakCount {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+label {
+  display: block;
+  margin: 0.9rem 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+input,
+select {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font: inherit;
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+button {
+  min-height: 42px;
+  padding: 0.62rem 0.9rem;
+  margin: 0.35rem 0.35rem 0 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease,
+    border-color 150ms ease;
+}
+
+button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+#waterResetButton,
+.habitDeleteButton,
+#calorieResetButton {
+  border-color: var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+#waterResetButton:hover,
+.habitDeleteButton:hover,
+#calorieResetButton:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+#addCalorie,
+#calorieResetButton {
+  justify-self: start;
+}
+
+#currentCal {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-size: 1.12rem;
+  font-weight: 750;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 1rem;
+  }
+
+  header {
+    margin-bottom: 1rem;
+    border-radius: 16px;
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  main > section {
+    border-radius: 14px;
+  }
+
+  .waterActionButtons > button,
+  .habitDiv:first-child > button {
+    flex: 1 1 130px;
+  }
+
+  .habitDiv:first-child {
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .waterActionButtons,
+  .habitDiv > div {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
