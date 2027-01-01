@@ -1,5 +1,26 @@
 @import "tailwindcss";
 
+@layer components {
+  .btn {
+    @apply text-purple-300/75 border border-purple-400/55 pb-1.5 pt-1 rounded-md hover:text-purple-300/95 hover:border-purple-300/95 transition-all duration-75 px-2 m-3;
+  }
+  .btn2 {
+    @apply text-[6px] md:text-[10px] text-blue-300/75 border border-blue-400/55 rounded-md hover:text-blue-300/95 hover:border-blue-300/95 transition-all duration-75 px-2 m-1 md:m-3;
+  }
+  .btn3 {
+    @apply text-[6px] md:text-[10px] text-red-300/75 border border-red-400/55 rounded-md hover:text-red-300/95 hover:border-red-300/95 transition-all duration-75 px-2 m-1 md:m-3;
+  }
+  .input {
+    @apply border border-purple-400/30 rounded-md p-0.5 outline-none ring-purple-300 text-purple-100/65 focus:text-purple-300/65 focus:outline-purple-700/35 hover:border-purple-500/65 transition-all duration-75;
+  }
+  .input-div {
+    @apply p-3 flex flex-row justify-between items-center self-stretch;
+  }
+  h2 {
+    @apply text-2xl font-thin text-purple-400/60 my-12;
+  }
+}
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -68,8 +89,7 @@ body {
   box-sizing: border-box;
 }
 
-h1,
-h2 {
+h1 {
   font-family: var(--heading);
   font-weight: 500;
   color: var(--text-h);
@@ -78,19 +98,11 @@ h2 {
 h1 {
   font-size: 56px;
   letter-spacing: -1.68px;
+  line-height: 32px;
   margin: 32px 0;
   @media (max-width: 1024px) {
     font-size: 36px;
     margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
   }
 }
 p {
